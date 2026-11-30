@@ -50,15 +50,15 @@ export const SECTION_FIELDS = {
     image: image("Background photo", "/images/pages/team-table.jpg", "ALET India team collaborating around a table"),
     title: text("Heading", "Rooted in experience."),
     accent: text("Heading (highlighted part)", "Driven by what’s next."),
-    text: textarea("Text under the heading", "Building digital possibilities since 2017. We turn ideas into technology that helps businesses innovate, adapt, and move forward."),
+    text: textarea("Text under the heading", "Building digital possibilities since 2020. We turn ideas into technology that helps businesses innovate, adapt, and move forward."),
   },
   "/about-us#intro": {
-    heading: text("Heading", "Building digital possibilities since 2017"),
+    heading: text("Heading", "Building digital possibilities since 2020"),
     tagline: text("Small line under the heading", "Ideas deserve more than a"),
     taglineAccent: text("Small line (highlighted part)", "good beginning."),
     paragraphs: paragraphs("Paragraphs", [
       "Every great digital experience begins with an idea. At Alet India Softwares, we turn those ideas into technology that helps businesses move forward.",
-      "Established in 2017, Alet India Softwares is an India-based software development and digital solutions company committed to helping businesses innovate, adapt, and grow.",
+      "Established in 2020, Alet India Softwares is an India-based software development and digital solutions company committed to helping businesses innovate, adapt, and grow.",
       "From custom mobile applications and web platforms to intuitive digital experiences and application modernization, we combine technology, creativity, and business understanding to deliver solutions built around real-world challenges.",
       "Our philosophy is simple: Build with purpose. Improve continuously. Innovate for the future.",
     ]),
@@ -152,10 +152,10 @@ export const SECTION_FIELDS = {
   },
   "_shared#journey_timeline": {
     eyebrow: text("Small label", "Our Journey"),
-    title: text("Heading", "From 2017 to Today"),
+    title: text("Heading", "From 2020 to Today"),
     text: textarea("Text under the heading", "How ALET India grew from a simple vision into a long-term technology partner for businesses of every size."),
     steps: items("Steps (4)", [
-      { tag: "2017", title: "Where It All Began", text: "ALET India started with a vision to make dependable, high-quality technology solutions accessible to businesses of different sizes." },
+      { tag: "2020", title: "Where It All Began", text: "ALET India started with a vision to make dependable, high-quality technology solutions accessible to businesses of different sizes." },
       { tag: "Growth", title: "Growing Beyond Boundaries", text: "We expanded from individual development projects into mobile, web, user experience, and digital services for diverse markets." },
       { tag: "Evolution", title: "Evolving With Technology", text: "Our focus grew from building new products to enhancing platforms, modernising technology, and supporting the full product lifecycle." },
       { tag: "Today", title: "Building for Tomorrow", text: "We continue to bring clarity to complex ideas and create digital solutions with lasting value as a technology partner, not only a vendor." },
@@ -389,7 +389,7 @@ export const SECTION_FIELDS = {
     perks: items("Cards (4)", [
       { title: "Shipped products", body: "Apps and platforms already used by clients in 20+ countries.", image: "/images/pages/phone-apps.jpg" },
       { title: "A modern stack", body: "Kotlin, Swift, Flutter, React, and Next.js on live client work.", image: "/images/pages/code.jpg" },
-      { title: "New Delhi studio", body: "A close team building together since 2017.", image: "/images/pages/team-laptops.jpg" },
+      { title: "New Delhi studio", body: "A close team building together since 2020.", image: "/images/pages/team-laptops.jpg" },
       { title: "Room to grow", body: "Own a feature, then a product, with leads who review your work.", image: "/images/pages/presentation.jpg" },
     ]),
   },

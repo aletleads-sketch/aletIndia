@@ -113,7 +113,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     headline: "Designs that attract and",
     accent: "leave an impact",
     intro:
-      "Design that attracts and creates an impact is what ALET India has delivered since 2017. Whether you are a startup or an established enterprise, we turn your requirements into functional designs that make an impression on your customers.",
+      "Design that attracts and creates an impact is what ALET India has delivered since 2020. Whether you are a startup or an established enterprise, we turn your requirements into functional designs that make an impression on your customers.",
     sections: [
       {
         title: "Custom Graphics",
@@ -393,7 +393,7 @@ export const serviceVisuals: Record<string, ServiceVisual> = {
     layout: "split",
     theme: ["#db2777", "#f97316"],
     gallery: ["/images/services/graphic-design.jpg", "/images/pages/design-desk.jpg", "/images/pages/brainstorm.jpg"],
-    stat: { value: "2017", label: "Designing brands since" },
+    stat: { value: "2020", label: "Designing brands since" },
   },
   "ui-design": {
     layout: "immersive",
