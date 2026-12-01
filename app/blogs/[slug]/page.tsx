@@ -57,6 +57,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       "@type": "BlogPosting",
       headline: post.title,
       datePublished: post.date,
+      dateModified: post.updated && post.updated > post.date ? post.updated : post.date,
       description: post.excerpt,
       image: pageUrl(post.image),
       author: { "@type": "Organization", name: post.author },

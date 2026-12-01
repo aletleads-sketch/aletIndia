@@ -63,8 +63,18 @@ async function withShareDefaults(metadata: Metadata): Promise<Metadata> {
   };
 }
 
+/**
+ * Every page shares its own address (og:url). A page without Open Graph data of its own
+ * gets the layout's type and locale back, because its openGraph replaces the layout's.
+ */
+function withPageUrl(path: string, metadata: Metadata): Metadata {
+  const og = metadata.openGraph ?? { type: "website", locale: "en_IN" };
+  return { ...metadata, openGraph: { ...og, url: pageUrl(path) } as Metadata["openGraph"] };
+}
+
 /** Applies the admin's override for `path` on top of the page's own metadata. */
-export async function withSeoOverrides(path: string, base: Metadata): Promise<Metadata> {
+export async function withSeoOverrides(path: string, page: Metadata): Promise<Metadata> {
+  const base = withPageUrl(path, page);
   const override = (await loadOverrides()).get(path);
   if (!override) return withShareDefaults(base);
 

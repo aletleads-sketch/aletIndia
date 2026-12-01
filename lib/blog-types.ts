@@ -14,6 +14,8 @@ export type BlogSection = {
 export type BlogPost = {
   slug: string;
   date: string;
+  /** Last edit (YYYY-MM-DD), when known; used as the article's dateModified. */
+  updated?: string;
   title: string;
   excerpt: string;
   image: string;
