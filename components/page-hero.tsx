@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui";
 import { loadFields } from "@/lib/site-content";

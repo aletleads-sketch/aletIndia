@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { CountUp, YearsCountUp } from "@/components/count-up";
 import { InquireForm } from "@/components/inquire-form";
@@ -48,7 +48,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <Image
             src={service.image}
-            alt=""
+            alt={service.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="scale-105 object-cover blur-[1px] transition duration-700 group-hover:scale-110 group-hover:blur-[0.5px]"

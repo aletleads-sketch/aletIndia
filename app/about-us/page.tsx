@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { AboutDifference } from "@/components/about-difference";
 import { AboutJourney } from "@/components/about-journey";

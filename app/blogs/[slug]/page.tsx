@@ -115,7 +115,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       <div className="mx-auto w-full max-w-5xl px-4 pt-6 sm:px-8 sm:pt-8">
         <Photo
           src={post.image}
-          alt={post.imageAlt ?? ""}
+          alt={post.imageAlt || post.title}
           priority
           className="h-48 rounded-[1.4rem] border-4 border-white shadow-xl sm:h-72 sm:rounded-[2rem] lg:h-[28rem]"
           sizes="(max-width: 1024px) 100vw, 64rem"
@@ -168,7 +168,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             {related.map((item) => (
               <li key={item.slug}>
                 <Link href={`/blogs/${item.slug}`} className="group block">
-                  <Photo src={item.image} className="h-28 rounded-2xl" sizes="16rem" />
+                  <Photo src={item.image} alt={item.title} className="h-28 rounded-2xl" sizes="16rem" />
                   <span className="mt-3 block text-sm leading-5 font-extrabold tracking-tight group-hover:text-brand">
                     {item.title}
                   </span>

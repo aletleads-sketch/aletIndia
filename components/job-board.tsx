@@ -80,7 +80,7 @@ export function JobBoard({ copy }: { copy: JobBoardCopy }) {
         </ul>
 
         <article className="overflow-hidden rounded-[2rem] bg-white ring-1 ring-line lg:sticky lg:top-32">
-          <Photo src={selected.image} alt="" className="h-52 sm:h-60" sizes="(max-width: 1024px) 100vw, 40vw" />
+          <Photo src={selected.image} alt={selected.title} className="h-52 sm:h-60" sizes="(max-width: 1024px) 100vw, 40vw" />
           <div className="p-7 sm:p-9">
             <p className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />

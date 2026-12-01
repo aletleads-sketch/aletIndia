@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { useEffect, useState } from "react";
 import { useSiteContent } from "@/components/site-content-provider";
 
@@ -66,7 +66,7 @@ export function TestimonialSlider() {
             >
               <Image
                 src={t.image}
-                alt=""
+                alt={t.name}
                 width={72}
                 height={72}
                 className={`h-11 w-11 rounded-full bg-white ring-2 ring-brand-2/60 ${

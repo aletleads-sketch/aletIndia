@@ -82,7 +82,7 @@ export function BlogsJournal({ posts, copy }: BlogsJournalProps) {
               <div className="zoom-img absolute inset-0">
                 <Photo
                   src={featured.image}
-                  alt=""
+                  alt={featured.title}
                   priority
                   className="h-full"
                   sizes="(max-width: 1024px) 100vw, 55vw"
@@ -142,6 +142,7 @@ export function BlogsJournal({ posts, copy }: BlogsJournalProps) {
                   </span>
                   <Photo
                     src={post.image}
+                    alt={post.title}
                     className="hidden h-24 w-36 rounded-2xl sm:block"
                     sizes="144px"
                   />
