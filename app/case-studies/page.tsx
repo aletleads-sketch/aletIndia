@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { Breadcrumb, Wave } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";

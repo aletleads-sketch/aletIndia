@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (

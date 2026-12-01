@@ -11,7 +11,7 @@ export type GeneralSeoSettings = {
 export const GENERAL_DEFAULTS = {
   siteName: "Alet India",
   defaultDescription:
-    "Alet India is a New Delhi technology partner for mobile apps, web applications, UI and graphic design, and digital marketing. Established in 2017.",
+    "Alet India is a New Delhi technology partner for mobile apps, web applications, UI and graphic design, and digital marketing. Established in 2020.",
   defaultShareImage: "/images/hero-technologies.jpg",
 } as const;
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { InquireForm } from "@/components/inquire-form";
 import { Breadcrumb, HeroTitle, Wave } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -116,8 +116,8 @@ export default async function ContactPage() {
             </div>
             <div className="float float-b glass absolute -top-5 -right-3 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-8">
               <span className="flex -space-x-3">
-                {hero.people.map(({ src }) => (
-                  <Image key={src} src={src} alt="" width={40} height={40} className="h-9 w-9 rounded-full border-2 border-night object-cover" />
+                {hero.people.map(({ src, alt }) => (
+                  <Image key={src} src={src} alt={alt || "ALET India team"} width={40} height={40} className="h-9 w-9 rounded-full border-2 border-night object-cover" />
                 ))}
               </span>
               <span className="text-xs font-bold">{hero.clientsBadge}</span>

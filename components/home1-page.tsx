@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { CountUp } from "@/components/count-up";
 import { InquireForm } from "@/components/inquire-form";
 import { Reveal } from "@/components/reveal";

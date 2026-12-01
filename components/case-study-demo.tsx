@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { useState } from "react";
 import type { DemoCaseStudy } from "@/lib/case-study-data";
 
@@ -69,7 +69,7 @@ export function CaseStudyScreens({ screens }: { screens: DemoCaseStudy["screens"
                   >
                     <Image
                       src={screen.src}
-                      alt=""
+                      alt={screen.alt}
                       fill
                       sizes="(max-width: 1024px) 22vw, 80px"
                       className="object-contain object-center p-0.5"

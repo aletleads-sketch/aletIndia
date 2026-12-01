@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { AboutSolutionsJourney } from "@/components/about-solutions-journey";
 import { JourneyTimeline } from "@/components/journey-timeline";
 import Link from "next/link";
@@ -88,11 +88,11 @@ async function Hero() {
           <div className="rise d5 mt-10 flex items-center gap-4">
             <div className="flex -space-x-3">
               {copy.people.map(
-                ({ src }) => (
+                ({ src, alt }) => (
                   <Image
                     key={src}
                     src={src}
-                    alt=""
+                    alt={alt || "ALET India client"}
                     width={48}
                     height={48}
                     className="h-11 w-11 rounded-full border-2 border-night bg-white object-cover"
@@ -246,7 +246,7 @@ async function Services() {
                 >
                   <Image
                     src={service.image}
-                    alt=""
+                    alt={service.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
@@ -346,7 +346,7 @@ async function Industries() {
                   <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                     <Image
                       src={industry.image}
-                      alt=""
+                      alt={`${industry.name} app development`}
                       fill
                       sizes="(max-width: 640px) 50vw, 25vw"
                       className="scale-105 object-cover blur-[1px] transition duration-700 group-hover:scale-110 group-hover:blur-[0.5px]"

@@ -6,10 +6,10 @@ export const company = {
   phoneHref: "tel:+919142379881",
   address:
     "326A, Phase 1, Mayur Vihar Phase I, Pocket 2, Mayur Vihar, New Delhi, Delhi, 110091",
-  established: 2017,
+  established: 2020,
 };
 
-/** Years of experience = this calendar year minus founding year (2017). */
+/** Years of experience = this calendar year minus founding year (2020). */
 export function getYearsOfExperience(now = new Date()) {
   return Math.max(1, now.getFullYear() - company.established);
 }
@@ -170,7 +170,7 @@ export const ideology = [
 export const about = {
   title: "About ALET India",
   paragraphs: [
-    "Established in 2017, Alet India Softwares is a technology-driven software development and IT consulting company delivering innovative digital solutions to businesses across the globe. With a growing international presence spanning more than 20 countries, we help startups, emerging businesses, and enterprises transform ideas into scalable, secure, and high-performing digital products.",
+    "Established in 2020, Alet India Softwares is a technology-driven software development and IT consulting company delivering innovative digital solutions to businesses across the globe. With a growing international presence spanning more than 20 countries, we help startups, emerging businesses, and enterprises transform ideas into scalable, secure, and high-performing digital products.",
     "Our expertise spans Custom Software Development, Mobile & Web Application Development, AI & Data Solutions, Salesforce Solutions, Game Development, Cloud Computing, and IT Consulting. By combining technical expertise with a business-first approach, we develop solutions that address real-world challenges, streamline operations, enhance customer experiences, and support long-term business growth.",
     "At Alet India, we embrace emerging technologies and modern engineering practices, including Generative AI, Machine Learning, Intelligent Automation, Cloud-Native Architecture, Microservices, API-First Development, DevSecOps, and CI/CD Automation. Our approach emphasizes performance, security, scalability, and maintainability, ensuring that the solutions we build are prepared for evolving business requirements and technological advancements.",
     "We specialize in building customized mobile, web, and enterprise applications using modern technologies and development frameworks such as Flutter, React Native, Kotlin, Java, React.js, Next.js, and Node.js. From product discovery and UI/UX design to development, quality assurance, deployment, and ongoing enhancement, we provide end-to-end software development services tailored to each client's business objectives.",
@@ -178,7 +178,7 @@ export const about = {
     "Our development approach incorporates Agile methodologies, modern software architecture, automated testing, and continuous integration and delivery practices. By integrating innovation with structured project execution, we aim to deliver reliable, adaptable solutions that create measurable business value.",
     "At Alet India, we believe successful digital transformation extends beyond software development. It requires understanding business challenges, identifying opportunities, and building technology that delivers sustained value.",
     "Whether it's launching a new mobile application, modernizing an enterprise platform, implementing AI-driven solutions, optimizing Salesforce operations, or developing an engaging digital gaming experience, we work collaboratively with our clients throughout their technology journey.",
-    "Since 2017, our commitment has remained the same: transforming business possibilities into meaningful digital progress through innovation, collaboration, and technology.",
+    "Since 2020, our commitment has remained the same: transforming business possibilities into meaningful digital progress through innovation, collaboration, and technology.",
   ],
   story: [
     {
@@ -187,7 +187,7 @@ export const about = {
     },
     {
       type: "p" as const,
-      text: "Established in 2017, Alet India Softwares is a technology-driven software development and IT consulting company delivering innovative digital solutions to businesses across the globe. With a growing international presence spanning more than 20 countries, we help startups, emerging businesses, and enterprises transform ideas into scalable, secure, and high-performing digital products.",
+      text: "Established in 2020, Alet India Softwares is a technology-driven software development and IT consulting company delivering innovative digital solutions to businesses across the globe. With a growing international presence spanning more than 20 countries, we help startups, emerging businesses, and enterprises transform ideas into scalable, secure, and high-performing digital products.",
     },
     {
       type: "p" as const,
@@ -227,7 +227,7 @@ export const about = {
     },
     {
       type: "p" as const,
-      text: "Since 2017, our commitment has remained the same: transforming business possibilities into meaningful digital progress through innovation, collaboration, and technology.",
+      text: "Since 2020, our commitment has remained the same: transforming business possibilities into meaningful digital progress through innovation, collaboration, and technology.",
     },
     {
       type: "closing" as const,
@@ -513,7 +513,7 @@ export const faqs = [
   {
     question: "Why should I choose Alet India Softwares?",
     answer:
-      "With experience dating back to 2017, Alet India combines technical expertise, transparent communication, and a client-focused approach. We prioritize understanding your business objectives and delivering solutions that create measurable business value.",
+      "With experience dating back to 2020, Alet India combines technical expertise, transparent communication, and a client-focused approach. We prioritize understanding your business objectives and delivering solutions that create measurable business value.",
   },
   {
     question: "How much does it cost to develop an application?",

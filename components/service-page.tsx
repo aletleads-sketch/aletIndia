@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { Breadcrumb, HeroActions, Wave } from "@/components/page-hero";
 import { PortfolioSlider } from "@/components/portfolio-slider";
@@ -13,8 +13,10 @@ import {
 import { Arrow, Check, Eyebrow, Photo } from "@/components/ui";
 import { services as codeServices } from "@/lib/content";
 import { serviceDetails as codeDetails, type ServiceDetail, type ServiceVisual } from "@/lib/pages";
-import { loadFields, loadSiteContent } from "@/lib/site-content";
+import { loadCaseStudies, loadFields, loadSiteContent } from "@/lib/site-content";
 import type { SectionValues } from "@/lib/section-fields";
+import type { DemoCaseStudy } from "@/lib/case-study-data";
+import { imageAlt } from "@/lib/alt-text";
 import type { SiteContent } from "@/lib/site-content-shared";
 import { breadcrumbJsonLd, canonical, ORGANIZATION_ID, pageUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
@@ -47,8 +49,25 @@ export async function serviceMetadata(id: string) {
   };
 }
 
+/** Case studies (by slug) shown on each service page; services not listed show none. */
+const SERVICE_CASE_STUDIES: Record<string, string[]> = {
+  "mobile-apps": ["all-deliveries", "tajika", "quick-savaari"],
+  "cross-platform": ["all-deliveries", "quick-savaari"],
+  "web-apps": ["all-deliveries"],
+  "ui-design": ["guri-houses", "tajika"],
+  gaming: ["sniper-game", "cricket-fantasybuzz"],
+};
+
 export async function ServicePage({ id }: { id: string }) {
-  const [schema, { service, content }, copy] = await Promise.all([loadSchemaSettings(), getService(id), loadFields("_shared#service_page")]);
+  const [schema, { service, content }, copy, { studies }] = await Promise.all([
+    loadSchemaSettings(),
+    getService(id),
+    loadFields("_shared#service_page"),
+    loadCaseStudies(),
+  ]);
+  const caseStudies = (SERVICE_CASE_STUDIES[id] ?? [])
+    .map((slug) => studies.find((study) => study.slug === slug))
+    .filter((study) => study !== undefined);
   const { services } = content;
   const detail = content.serviceDetails[id];
   const visual = content.serviceVisuals[id];
@@ -79,8 +98,65 @@ export async function ServicePage({ id }: { id: string }) {
       {visual.layout === "split" ? <SplitLayout {...props} /> : null}
       {visual.layout === "immersive" ? <ImmersiveLayout {...props} /> : null}
       {visual.layout === "editorial" ? <EditorialLayout {...props} /> : null}
+      <CaseStudiesAndOverseas copy={copy} studies={caseStudies} />
       <ContactSection placement="ServicePages" defaultService={service.title} />
     </div>
+  );
+}
+
+/** Related case studies (when the service has any) and the four steps for clients outside India. */
+function CaseStudiesAndOverseas({ copy, studies }: { copy: LayoutProps["copy"]; studies: DemoCaseStudy[] }) {
+  return (
+    <section className="mx-auto w-full max-w-[92rem] px-5 py-16 sm:px-8 md:py-24 xl:px-12">
+      {studies.length > 0 ? (
+        <Reveal>
+          <Eyebrow>{copy.studiesEyebrow}</Eyebrow>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            {copy.studiesTitle} <span className="theme-text">{copy.studiesAccent}</span>
+          </h2>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {studies.map((study) => (
+              <li key={study.slug}>
+                <Link
+                  href={`/case-studies/${study.slug}`}
+                  className="group flex h-full flex-col rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <span className="text-[11px] font-bold tracking-[0.2em] text-muted uppercase">
+                    {study.client} · {study.industry}
+                  </span>
+                  <span className="mt-3 text-xl leading-snug font-bold">{study.title}</span>
+                  <span className="mt-3 line-clamp-3 text-sm leading-6 text-muted">{study.summary}</span>
+                  <span className="theme-text mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold">
+                    {copy.studiesLink} <Arrow />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ) : null}
+
+      <Reveal className={studies.length > 0 ? "mt-20" : ""}>
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div>
+            <Eyebrow>{copy.overseasEyebrow}</Eyebrow>
+            <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {copy.overseasTitle} <span className="theme-text">{copy.overseasAccent}</span>
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-muted lg:justify-self-end">{copy.overseasText}</p>
+        </div>
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {copy.overseasSteps.map((step, index) => (
+            <li key={`${index}-${step.title}`} className="rounded-3xl border border-line bg-surface p-6">
+              <span className="theme-text text-sm font-extrabold">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-lg font-bold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </section>
   );
 }
 
@@ -102,8 +178,8 @@ function SplitLayout({ copy, service, detail, visual, related }: LayoutProps) {
           <div className="rise d2 relative mx-auto w-full max-w-xl">
             <div className="grid h-[26rem] grid-cols-[1.3fr_1fr] grid-rows-2 gap-4 sm:h-[30rem]">
               <Photo src={main} alt={service.imageAlt} priority fit="cover" className="row-span-2 rounded-[2rem] bg-white/10" />
-              <Photo src={second} fit="cover" className="rounded-[1.6rem] bg-white/10" />
-              <Photo src={third} fit="cover" className="rounded-[1.6rem] bg-white/10" />
+              <Photo src={second} alt={imageAlt(second, null, service.nav)} fit="cover" className="rounded-[1.6rem] bg-white/10" />
+              <Photo src={third} alt={imageAlt(third, null, service.nav)} fit="cover" className="rounded-[1.6rem] bg-white/10" />
             </div>
             <StatBadge visual={visual} className="float absolute -bottom-8 -left-4 sm:-left-10" />
             <div className="float float-b glass absolute -top-6 right-6 rounded-2xl px-4 py-3 text-xs font-bold">
@@ -151,7 +227,7 @@ function SplitLayout({ copy, service, detail, visual, related }: LayoutProps) {
                     <div className="relative z-10 overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_50px_-28px_rgb(30_27_75_/_0.35)]">
                       <Image
                         src={imageSrc}
-                        alt=""
+                        alt={imageAlt(imageSrc, null, service.nav)}
                         width={1200}
                         height={900}
                         sizes="(max-width: 1024px) 100vw, 50vw"
@@ -160,7 +236,7 @@ function SplitLayout({ copy, service, detail, visual, related }: LayoutProps) {
                     </div>
                   ) : (
                     <Photo
-                      src={imageSrc}
+                      src={imageSrc} alt={imageAlt(imageSrc, null, service.nav)}
                       fit={imageFit}
                       className="relative h-72 rounded-[2rem] sm:h-96"
                     />
@@ -202,7 +278,7 @@ function SplitLayout({ copy, service, detail, visual, related }: LayoutProps) {
                 <Image
                   key={src}
                   src={src}
-                  alt=""
+                  alt={imageAlt(src, null, service.nav)}
                   width={280}
                   height={560}
                   className={`w-auto drop-shadow-[0_24px_30px_rgb(0_0_0_/_0.35)] ${
@@ -309,9 +385,9 @@ function ImmersiveLayout({ copy, service, detail, visual, related }: LayoutProps
           </div>
         </Reveal>
         <Reveal delay={120} className="relative pb-16 sm:pr-16">
-          <Photo src={second} fit={galleryFit[1]} className="h-80 rounded-[2rem] bg-[#f4f7fb] sm:h-[26rem]" />
+          <Photo src={second} alt={imageAlt(second, null, service.nav)} fit={galleryFit[1]} className="h-80 rounded-[2rem] bg-[#f4f7fb] sm:h-[26rem]" />
           <div className="absolute right-0 -bottom-2 w-1/2 overflow-hidden rounded-[1.6rem] border-[6px] border-white shadow-[0_30px_60px_-25px_rgb(30_27_75_/_0.6)]">
-            <Photo src={third} fit={galleryFit[2]} className="h-44 bg-[#f4f7fb] sm:h-56" />
+            <Photo src={third} alt={imageAlt(third, null, service.nav)} fit={galleryFit[2]} className="h-44 bg-[#f4f7fb] sm:h-56" />
           </div>
           <div className="theme-gradient absolute -top-5 -left-5 -z-10 h-32 w-32 rounded-[2rem]" aria-hidden="true" />
         </Reveal>
@@ -338,13 +414,13 @@ function ImmersiveLayout({ copy, service, detail, visual, related }: LayoutProps
                       {diagram ? (
                         <Image
                           src={image}
-                          alt=""
+                          alt={imageAlt(image, null, service.nav)}
                           fill
                           sizes="(max-width: 768px) 100vw, 50vw"
                           className="object-contain"
                         />
                       ) : (
-                        <Photo src={image} className="zoom-img h-full" />
+                        <Photo src={image} alt={imageAlt(image, null, service.nav)} className="zoom-img h-full" />
                       )}
                       {diagram ? null : (
                         <span className="theme-gradient absolute bottom-4 left-5 rounded-full px-3.5 py-1.5 text-xs font-extrabold text-white">
@@ -419,7 +495,7 @@ function ImmersiveLayout({ copy, service, detail, visual, related }: LayoutProps
                 <Image
                   key={src}
                   src={src}
-                  alt=""
+                  alt={imageAlt(src, null, service.nav)}
                   width={280}
                   height={560}
                   className={`w-auto drop-shadow-[0_24px_30px_rgb(0_0_0_/_0.4)] ${
@@ -458,7 +534,7 @@ function ImmersiveLayout({ copy, service, detail, visual, related }: LayoutProps
                   className="group relative flex h-80 items-end overflow-hidden rounded-[2rem] text-white"
                 >
                   <div className="zoom-img absolute inset-0">
-                    <Photo src={item.image} className="h-full" />
+                    <Photo src={item.image} alt={imageAlt(item.image, null, service.nav)} className="h-full" />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
                   <div className="relative p-7">
@@ -504,7 +580,7 @@ function EditorialLayout({ copy, service, detail, visual, related }: LayoutProps
 
       <section className="relative z-10 -mt-40 px-5 sm:px-8 lg:-mt-48">
         <div className="mx-auto grid max-w-6xl grid-cols-3 items-end gap-3 sm:gap-5">
-          <Photo src={second} fit={galleryFit[1]} className="rise d2 h-40 rounded-[1.6rem] border-4 border-white bg-[#f4f7fb] shadow-xl sm:h-64" />
+          <Photo src={second} alt={imageAlt(second, null, service.nav)} fit={galleryFit[1]} className="rise d2 h-40 rounded-[1.6rem] border-4 border-white bg-[#f4f7fb] shadow-xl sm:h-64" />
           <div className="rise d3 relative">
             <Photo
               src={main}
@@ -515,7 +591,7 @@ function EditorialLayout({ copy, service, detail, visual, related }: LayoutProps
             />
             <StatBadge visual={visual} className="absolute -bottom-6 left-1/2 hidden -translate-x-1/2 sm:flex" />
           </div>
-          <Photo src={third} fit={galleryFit[2]} className="rise d4 h-40 rounded-[1.6rem] border-4 border-white bg-[#f4f7fb] shadow-xl sm:h-64" />
+          <Photo src={third} alt={imageAlt(third, null, service.nav)} fit={galleryFit[2]} className="rise d4 h-40 rounded-[1.6rem] border-4 border-white bg-[#f4f7fb] shadow-xl sm:h-64" />
         </div>
       </section>
 
@@ -551,7 +627,7 @@ function EditorialLayout({ copy, service, detail, visual, related }: LayoutProps
                 <div className="relative z-10 overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_50px_-28px_rgb(30_27_75_/_0.35)]">
                   <Image
                     src={main}
-                    alt=""
+                    alt={imageAlt(main, null, service.nav)}
                     width={1200}
                     height={900}
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -560,7 +636,7 @@ function EditorialLayout({ copy, service, detail, visual, related }: LayoutProps
                 </div>
               </div>
             ) : (
-              <Photo src={main} fit={deliverFit} className="mt-8 h-72 rounded-[2rem] bg-[#f4f7fb] sm:h-80" />
+              <Photo src={main} alt={imageAlt(main, null, service.nav)} fit={deliverFit} className="mt-8 h-72 rounded-[2rem] bg-[#f4f7fb] sm:h-80" />
             )}
             <ul className="mt-6 flex flex-wrap gap-2">
               {detail.stack.map((tech) => (
@@ -638,7 +714,7 @@ function EditorialLayout({ copy, service, detail, visual, related }: LayoutProps
               <>
                 <div className="theme-gradient absolute -inset-4 rounded-[2.5rem] opacity-25 blur-2xl" aria-hidden="true" />
                 <div className="relative overflow-hidden rounded-[1.6rem] border-[6px] border-night bg-night shadow-[0_40px_80px_-30px_rgb(30_27_75_/_0.6)]">
-                  <Image src={browserShot} alt="" width={1920} height={1080} className="h-auto w-full" />
+                  <Image src={browserShot} alt={imageAlt(browserShot, null, service.nav)} width={1920} height={1080} className="h-auto w-full" />
                 </div>
               </>
             )}
@@ -677,7 +753,7 @@ function EditorialLayout({ copy, service, detail, visual, related }: LayoutProps
             {related.map((item) => (
               <li key={item.id}>
                 <Link href={`/${item.slug}`} className="row-slide group flex items-center gap-5 py-5">
-                  <Photo src={item.image} className="h-20 w-28 shrink-0 rounded-2xl" />
+                  <Photo src={item.image} alt={imageAlt(item.image, null, service.nav)} className="h-20 w-28 shrink-0 rounded-2xl" />
                   <div className="flex-1">
                     <h3 className="text-xl font-extrabold tracking-tight transition group-hover:text-brand">
                       {item.title}
