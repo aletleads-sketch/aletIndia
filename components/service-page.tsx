@@ -13,8 +13,9 @@ import {
 import { Arrow, Check, Eyebrow, Photo } from "@/components/ui";
 import { services as codeServices } from "@/lib/content";
 import { serviceDetails as codeDetails, type ServiceDetail, type ServiceVisual } from "@/lib/pages";
-import { loadFields, loadSiteContent } from "@/lib/site-content";
+import { loadCaseStudies, loadFields, loadSiteContent } from "@/lib/site-content";
 import type { SectionValues } from "@/lib/section-fields";
+import type { DemoCaseStudy } from "@/lib/case-study-data";
 import type { SiteContent } from "@/lib/site-content-shared";
 import { breadcrumbJsonLd, canonical, ORGANIZATION_ID, pageUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
@@ -47,8 +48,25 @@ export async function serviceMetadata(id: string) {
   };
 }
 
+/** Case studies (by slug) shown on each service page; services not listed show none. */
+const SERVICE_CASE_STUDIES: Record<string, string[]> = {
+  "mobile-apps": ["all-deliveries", "tajika", "quick-savaari"],
+  "cross-platform": ["all-deliveries", "quick-savaari"],
+  "web-apps": ["all-deliveries"],
+  "ui-design": ["guri-houses", "tajika"],
+  gaming: ["sniper-game", "cricket-fantasybuzz"],
+};
+
 export async function ServicePage({ id }: { id: string }) {
-  const [schema, { service, content }, copy] = await Promise.all([loadSchemaSettings(), getService(id), loadFields("_shared#service_page")]);
+  const [schema, { service, content }, copy, { studies }] = await Promise.all([
+    loadSchemaSettings(),
+    getService(id),
+    loadFields("_shared#service_page"),
+    loadCaseStudies(),
+  ]);
+  const caseStudies = (SERVICE_CASE_STUDIES[id] ?? [])
+    .map((slug) => studies.find((study) => study.slug === slug))
+    .filter((study) => study !== undefined);
   const { services } = content;
   const detail = content.serviceDetails[id];
   const visual = content.serviceVisuals[id];
@@ -79,8 +97,65 @@ export async function ServicePage({ id }: { id: string }) {
       {visual.layout === "split" ? <SplitLayout {...props} /> : null}
       {visual.layout === "immersive" ? <ImmersiveLayout {...props} /> : null}
       {visual.layout === "editorial" ? <EditorialLayout {...props} /> : null}
+      <CaseStudiesAndOverseas copy={copy} studies={caseStudies} />
       <ContactSection placement="ServicePages" defaultService={service.title} />
     </div>
+  );
+}
+
+/** Related case studies (when the service has any) and the four steps for clients outside India. */
+function CaseStudiesAndOverseas({ copy, studies }: { copy: LayoutProps["copy"]; studies: DemoCaseStudy[] }) {
+  return (
+    <section className="mx-auto w-full max-w-[92rem] px-5 py-16 sm:px-8 md:py-24 xl:px-12">
+      {studies.length > 0 ? (
+        <Reveal>
+          <Eyebrow>{copy.studiesEyebrow}</Eyebrow>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            {copy.studiesTitle} <span className="theme-text">{copy.studiesAccent}</span>
+          </h2>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {studies.map((study) => (
+              <li key={study.slug}>
+                <Link
+                  href={`/case-studies/${study.slug}`}
+                  className="group flex h-full flex-col rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <span className="text-[11px] font-bold tracking-[0.2em] text-muted uppercase">
+                    {study.client} · {study.industry}
+                  </span>
+                  <span className="mt-3 text-xl leading-snug font-bold">{study.title}</span>
+                  <span className="mt-3 line-clamp-3 text-sm leading-6 text-muted">{study.summary}</span>
+                  <span className="theme-text mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold">
+                    {copy.studiesLink} <Arrow />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ) : null}
+
+      <Reveal className={studies.length > 0 ? "mt-20" : ""}>
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div>
+            <Eyebrow>{copy.overseasEyebrow}</Eyebrow>
+            <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {copy.overseasTitle} <span className="theme-text">{copy.overseasAccent}</span>
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-muted lg:justify-self-end">{copy.overseasText}</p>
+        </div>
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {copy.overseasSteps.map((step, index) => (
+            <li key={`${index}-${step.title}`} className="rounded-3xl border border-line bg-surface p-6">
+              <span className="theme-text text-sm font-extrabold">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-lg font-bold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </section>
   );
 }
 

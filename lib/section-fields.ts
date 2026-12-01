@@ -347,6 +347,20 @@ export const SECTION_FIELDS = {
     recentAccent: text("Recent projects: heading (highlighted part)", "projects"),
     recentTextBefore: text("Recent projects: text before the service name", "Explore selected"),
     recentTextAfter: textarea("Recent projects: text after the service name", "work, with the product thinking, interface craft, and delivery detail visible in every project."),
+    studiesEyebrow: text("Related case studies: small label", "Case studies"),
+    studiesTitle: text("Related case studies: heading", "See how we"),
+    studiesAccent: text("Related case studies: heading (highlighted part)", "built it"),
+    studiesLink: text("Related case studies: card link", "Read the case study"),
+    overseasEyebrow: text("Clients outside India: small label", "Working with clients outside India"),
+    overseasTitle: text("Clients outside India: heading", "Clear steps,"),
+    overseasAccent: text("Clients outside India: heading (highlighted part)", "wherever you are"),
+    overseasText: textarea("Clients outside India: text", "We work with businesses in Africa, the Middle East, Europe and North America. Every project follows the same simple steps, so you always know what is happening and what comes next."),
+    overseasSteps: items("Clients outside India: steps (4)", [
+      { title: "Scope", text: "A written list of screens, user roles and features, agreed before development starts." },
+      { title: "Demo", text: "A clickable design or early build you can try, so you see the product before it is finished." },
+      { title: "Milestones", text: "Work is split into stages with a demo at each one. You approve each stage before the next begins." },
+      { title: "Support", text: "Launch help for Google Play and the App Store, then updates and fixes after go-live." },
+    ]),
   },
   "/portfolio#hero": {
     crumb: text("Breadcrumb", "Portfolio"),
@@ -474,6 +488,7 @@ export const SECTION_FIELDS = {
     openStudy: text("Card button", "Open the full study"),
     footnote: text("Line under the browser", "Want something in this shape for your own product?"),
     footnoteLink: link("Link in that line", { label: "Start a conversation.", href: "/contact-us" }),
+    allTitle: text("List of all case studies: heading", "All case studies"),
   },
   "/case-studies/[slug]#study": {
     homeCrumb: text("Breadcrumb: first link", "Home"),
