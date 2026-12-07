@@ -20,7 +20,7 @@ export function CaseStudyScreens({ screens }: { screens: DemoCaseStudy["screens"
 
   if (!current) return null;
 
-  const wide = isWideScreen(current.src);
+  const wide = current.wide ?? isWideScreen(current.src);
 
   return (
     <div className="mt-6 w-full max-w-full min-w-0">
