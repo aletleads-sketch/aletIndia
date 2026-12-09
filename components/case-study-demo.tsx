@@ -10,7 +10,8 @@ function isWideScreen(src: string) {
     lower.includes("website") ||
     lower.includes("all-deiveries") ||
     lower.includes("web-live") ||
-    lower.includes("all-deliveries-web")
+    lower.includes("all-deliveries-web") ||
+    lower.includes("sniper-game")
   );
 }
 

@@ -55,6 +55,10 @@ const nextConfig: NextConfig = {
     loaderFile: "./lib/image-loader.ts",
   },
   // Static export cannot use next.config redirects. See buildBlogRedirects() + vercel.static.json.
+  // PPC landing pages are standalone HTML files in public/lp/; serve them at clean URLs.
+  async rewrites() {
+    return [{ source: "/lp/:page", destination: "/lp/:page.html" }];
+  },
 };
 
 export default nextConfig;
