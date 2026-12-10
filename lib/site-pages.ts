@@ -24,6 +24,7 @@ export function sitePages(): SitePage[] {
     ...demoCaseStudiesResolved.map((study) => page(`/case-studies/${study.slug}`, 0.7, "monthly", "Case study")),
     page("/about-us", 0.7),
     page("/contact-us", 0.7),
+    page("/book-a-call", 0.6),
     page("/career", 0.5),
     { ...page("/blogs", 0.7, "weekly"), lastModified: blogPosts[0]?.date },
     ...blogPosts.map((post) => ({ ...page(`/blogs/${post.slug}`, 0.6, "monthly", "Blog"), lastModified: post.date })),

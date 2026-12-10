@@ -41,7 +41,7 @@ export type { SeoOverride };
 
 const SERVICE_PATHS = new Set([
   "/mobile-app-development",
-  "/cross-functional-application",
+  "/cross-platform-app-development",
   "/web-application",
   "/graphic-design",
   "/ux-ui-design",

@@ -10,7 +10,8 @@ function isWideScreen(src: string) {
     lower.includes("website") ||
     lower.includes("all-deiveries") ||
     lower.includes("web-live") ||
-    lower.includes("all-deliveries-web")
+    lower.includes("all-deliveries-web") ||
+    lower.includes("sniper-game")
   );
 }
 
@@ -20,7 +21,7 @@ export function CaseStudyScreens({ screens }: { screens: DemoCaseStudy["screens"
 
   if (!current) return null;
 
-  const wide = isWideScreen(current.src);
+  const wide = current.wide ?? isWideScreen(current.src);
 
   return (
     <div className="mt-6 w-full max-w-full min-w-0">

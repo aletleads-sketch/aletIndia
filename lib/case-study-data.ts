@@ -18,7 +18,8 @@ export type DemoCaseStudy = {
   facts: { label: string; value: string }[];
   /** Optional project snapshot rows (Industry, Market, Services, etc.). */
   snapshot?: { label: string; value: string }[];
-  screens: { src: string; alt: string }[];
+  /** `wide`: a desktop screenshot, shown landscape (otherwise guessed from the file name). */
+  screens: { src: string; alt: string; wide?: boolean }[];
   /** Full right-column narrative (In this file sections). */
   sections?: CaseStudyNarrativeSection[];
   /** Kept for index / legacy helpers. */

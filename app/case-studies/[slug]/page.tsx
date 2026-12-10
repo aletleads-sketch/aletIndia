@@ -20,7 +20,14 @@ const NARRATIVE_IMAGE_SIZE: Record<string, { width: number; height: number }> = 
   "/images/guri-houses-tech-stack.png": { width: 2560, height: 1440 },
   "/images/tajika-tech-stack.png": { width: 2560, height: 1705 },
   "/images/quick-savaari-tech-stack.png": { width: 2560, height: 1440 },
+  "/images/framed/destinyccodex-report-month.webp": { width: 1020, height: 1393 },
+  "/images/framed/destinyccodex-report-year.webp": { width: 1020, height: 1393 },
+  "/images/framed/destinyccodex-report-samples.webp": { width: 980, height: 1904 },
 };
+
+/** Tall (phone or page) images are capped at about 36rem high and centred, instead of filling the column. */
+const narrativeImageMaxWidth = ({ width, height }: { width: number; height: number }) =>
+  height > width ? `${Math.round((36 * width) / height * 10) / 10}rem` : undefined;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -66,10 +73,12 @@ function NarrativeBlocks({ blocks }: { blocks: CaseStudyContentBlock[] }) {
         }
         if (block.type === "image") {
           const size = NARRATIVE_IMAGE_SIZE[block.src] ?? { width: 2560, height: 1440 };
+          const maxWidth = narrativeImageMaxWidth(size);
           return (
             <figure
               key={`img-${index}-${block.src}`}
-              className="my-2 w-full max-w-full min-w-0 overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-[#10210a]/10"
+              className={`my-2 w-full max-w-full min-w-0 overflow-hidden rounded-[1.4rem] bg-white ${maxWidth ? "mx-auto" : "ring-1 ring-[#10210a]/10"}`}
+              style={maxWidth ? { maxWidth } : undefined}
             >
               <Image
                 src={block.src}

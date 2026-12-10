@@ -335,6 +335,7 @@ type BlogRow = {
   cover_image_url: string | null;
   cover_image_alt: string | null;
   published_at: string | null;
+  updated_at: string | null;
 };
 
 /** India date (YYYY-MM-DD) of a stored timestamp, as the blog pages show it. */
@@ -345,13 +346,14 @@ const indiaDate = (value: string | null) =>
 export const loadBlogPosts = cache(async (): Promise<BlogPost[]> => {
   const rows = await read<BlogRow>(
     "blogs",
-    "select=slug,title,excerpt,content,category,categories,author_name,cover_image_url,cover_image_alt,published_at&status=eq.published&order=published_at.desc",
+    "select=slug,title,excerpt,content,category,categories,author_name,cover_image_url,cover_image_alt,published_at,updated_at&status=eq.published&order=published_at.desc",
   );
   if (!rows) return codeBlogPosts;
   return rows
     .map((row) => ({
       slug: row.slug,
       date: indiaDate(row.published_at),
+      ...(row.updated_at ? { updated: indiaDate(row.updated_at) } : {}),
       title: row.title,
       excerpt: row.excerpt ?? "",
       image: row.cover_image_url ?? "",

@@ -67,7 +67,7 @@ export function blankBlock<K extends BlockKind>(kind: K, pageName = "New page"):
 
 /** Addresses the website already uses (folders in app/ and the legacy blog addresses are checked too). */
 export const RESERVED_SLUGS = new Set([
-  "about-us", "admin", "ai-data-solutions", "api", "blogs", "career", "case-studies", "contact-us", "cross-functional-application",
+  "about-us", "admin", "ai-data-solutions", "api", "blogs", "career", "case-studies", "book-a-call", "contact-us", "cross-functional-application", "cross-platform-app-development",
   "digital-marketing", "embeds", "game-development", "graphic-design", "home1", "home2", "home3", "mobile-app-development", "portfolio",
   "privacy-policy", "refund-policy", "salesforce-solutions", "services", "terms-conditions", "ux-ui-design", "web-application", "images",
 ]);
