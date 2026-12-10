@@ -1,4 +1,5 @@
 import Image from "@/components/smart-image";
+import { AchievementBadges } from "@/components/achievement-badges";
 import { AboutSolutionsJourney } from "@/components/about-solutions-journey";
 import { JourneyTimeline } from "@/components/journey-timeline";
 import Link from "next/link";
@@ -323,19 +324,7 @@ async function Industries() {
           <p className="mt-5 max-w-md text-base leading-7 text-muted">
             {copy.text}
           </p>
-          <ul className="mt-8 flex flex-wrap items-center gap-6">
-            {achievements.map((item) => (
-              <li key={item.src}>
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={220}
-                  height={220}
-                  className="h-24 w-auto object-contain transition duration-300 hover:scale-105"
-                />
-              </li>
-            ))}
-          </ul>
+          <AchievementBadges items={achievements} imageClass="h-24" />
         </Reveal>
 
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">

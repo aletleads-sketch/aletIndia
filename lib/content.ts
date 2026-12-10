@@ -618,14 +618,21 @@ export const testimonials = [
   },
 ];
 
-export const achievements = [
+/** Award badges. `href` links the badge to its review page and `rating` is shown under it. */
+export type Achievement = { src: string; alt: string; href?: string; rating?: string };
+
+export const achievements: Achievement[] = [
   {
     src: "/images/badges/app.png",
     alt: "GoodFirms top mobile app development companies",
+    href: "https://www.goodfirms.co/company/alet-india",
+    rating: "4.8/5 · 4 reviews on GoodFirms",
   },
   {
     src: "/images/badges/deliver.png",
     alt: "Clients say we deliver on Clutch",
+    href: "https://clutch.co/profile/alet-india",
+    rating: "4.8/5 · 8 reviews on Clutch",
   },
   {
     src: "/images/badges/partner.png",
