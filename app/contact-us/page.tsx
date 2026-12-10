@@ -28,6 +28,7 @@ const contactChannels = (company: typeof codeCompany, careersEmail: string, copy
   { label: copy.callLabel, value: company.phone, href: company.phoneHref, icon: "M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" },
   { label: copy.salesLabel, value: company.email, href: `mailto:${company.email}`, icon: "M4 6h16v12H4zM4 7l8 6 8-6" },
   { label: copy.careersLabel, value: careersEmail, href: `mailto:${careersEmail}`, icon: "M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 8h16v11H4zM4 13h16" },
+  { label: "Book a call", value: "Free 30-minute video call", href: "/book-a-call", icon: "M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm4 9 2 2 4-4" },
   { label: copy.visitLabel, value: copy.visitValue, href: mapsHref, icon: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" },
 ];
 };

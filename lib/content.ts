@@ -64,7 +64,7 @@ export const services = [
   },
   {
     id: "cross-platform",
-    slug: "cross-functional-application",
+    slug: "cross-platform-app-development",
     title: "Cross-platform App Development",
     nav: "Cross-platform App Development",
     group: "Development",
@@ -665,6 +665,7 @@ export const companyLinks = [
   { label: "Career", href: "/career" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact Us", href: "/contact-us" },
+  { label: "Book a Call", href: "/book-a-call" },
   {
     label: "Brochure",
     href: "/Alet_Brochure.pdf",

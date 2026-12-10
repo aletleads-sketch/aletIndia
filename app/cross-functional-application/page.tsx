@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { ServicePage, serviceMetadata } from "@/components/service-page";
-import { withSeoOverrides } from "@/lib/seo-overrides";
-
-export async function generateMetadata(): Promise<Metadata> {
-  return withSeoOverrides("/cross-functional-application", await serviceMetadata("cross-platform"));
-}
-
-export default function Page() {
-  return <ServicePage id="cross-platform" />;
-}
+/**
+ * Old URL of the Cross-platform service page. The seo_redirects table sends it to
+ * /cross-platform-app-development with a 301; this copy only keeps the page working
+ * until that redirect is switched on in the database.
+ */
+export { generateMetadata, default } from "../cross-platform-app-development/page";
