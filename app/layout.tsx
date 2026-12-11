@@ -7,6 +7,7 @@ import { InquireModalProvider } from "@/components/inquire-modal";
 import { NavigationProgress } from "@/components/navigation-progress";
 import { PreviewBar } from "@/components/preview-bar";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { BookCallButton } from "@/components/book-call-button";
 import { SiteContentProvider } from "@/components/site-content-provider";
 import { loadSiteContent } from "@/lib/site-content";
 import { NOINDEX, SITE_URL } from "@/lib/seo";
@@ -102,6 +103,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Header navigation={content.navigation} />
             <main className="flex-1">{children}</main>
             <Footer />
+            <BookCallButton />
             <WhatsAppButton />
           </InquireModalProvider>
           {draft.isEnabled ? <PreviewBar /> : null}
