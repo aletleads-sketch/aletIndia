@@ -46,7 +46,8 @@ export async function HomePage() {
 }
 
 async function Hero() {
-  const [{ hero, company }, copy] = await Promise.all([loadSiteContent(), loadFields("/#hero")]);
+  const [{ hero, company, achievements }, copy] = await Promise.all([loadSiteContent(), loadFields("/#hero")]);
+  const ratings = achievements.filter((item) => item.href && item.rating);
   return (
     <section className="hero-mesh relative overflow-hidden text-white">
       <div className="dot-grid pointer-events-none absolute inset-0" />
@@ -105,6 +106,24 @@ async function Hero() {
               <span className="font-bold text-white">{copy.trustBold}</span> {copy.trustText}
             </p>
           </div>
+          {ratings.length ? (
+            <ul className="rise d5 mt-5 flex flex-wrap gap-2" aria-label="Client ratings">
+              {ratings.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white/85 transition hover:bg-white/15 hover:text-white"
+                  >
+                    <span className="text-amber-400" aria-hidden="true">★</span>
+                    {item.rating}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         <div className="rise d2 relative mx-auto w-full max-w-xl">
