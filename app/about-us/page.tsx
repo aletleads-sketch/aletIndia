@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "@/components/smart-image";
+import { AchievementBadges } from "@/components/achievement-badges";
 import Link from "next/link";
 import { AboutDifference } from "@/components/about-difference";
 import { AboutJourney } from "@/components/about-journey";
@@ -90,19 +91,7 @@ export default async function AboutPage() {
           <div className="mt-6 space-y-4 text-base leading-8 text-muted">
             {who.paragraphs.map((paragraph, index) => <p key={paragraph} className={index === 0 ? "text-lg text-ink/80" : ""}>{paragraph}</p>)}
           </div>
-          <ul className="mt-8 flex flex-wrap items-center gap-6">
-            {achievements.map((item) => (
-              <li key={item.src}>
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={220}
-                  height={220}
-                  className="h-20 w-auto object-contain transition duration-300 hover:scale-105"
-                />
-              </li>
-            ))}
-          </ul>
+          <AchievementBadges items={achievements} imageClass="h-20" />
         </Reveal>
       </section>
 

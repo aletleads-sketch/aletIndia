@@ -51,7 +51,11 @@ export default async function BookACallPage() {
             loading="lazy"
           />
           <p className="px-5 py-4 text-sm text-muted">
-            Booking page not loading?{" "}
+            No time that suits you?{" "}
+            <a href="#request-a-time" className="font-bold text-ink underline-offset-4 hover:underline">
+              Tell us when you are free
+            </a>
+            . Booking page not loading?{" "}
             <a href={GOOGLE_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-ink underline-offset-4 hover:underline">
               Open it in a new tab
             </a>
@@ -79,12 +83,15 @@ export default async function BookACallPage() {
         </Reveal>
       </section>
 
-      <section className="bg-surface">
+      <section id="request-a-time" className="scroll-mt-28 bg-surface">
         <div className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 md:py-16">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Prefer not to use Google Calendar? <span className="text-gradient-dark">Send a request</span>
+            None of these times work? <span className="text-gradient-dark">Tell us when suits you</span>
           </h2>
-          <p className="mt-3 text-base leading-7 text-muted">Pick a time below and we will confirm it by email with a meeting link.</p>
+          <p className="mt-3 text-base leading-7 text-muted">
+            Weekends, early mornings or late evenings are fine. Share what works for you and within one working day we will send you
+            time options and a Google Meet link.
+          </p>
           <div className="mt-8 rounded-[2.5rem] bg-white p-3 ring-1 ring-line">
             <BookCallForm />
           </div>
