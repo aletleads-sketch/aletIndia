@@ -88,7 +88,8 @@ async function Hero() {
             </a>
           </div>
           <div className="rise d5 mt-10 flex items-center gap-4">
-            <div className="flex -space-x-3">
+            {/* shrink-0: on narrow phones the text column squeezed the faces until the last one covered "40+". */}
+            <div className="flex shrink-0 -space-x-3">
               {copy.people.map(
                 ({ src, alt }) => (
                   <Image
